@@ -9,3 +9,9 @@ module.exports.UserSchema = Joi.object({
 
   branch: Joi.string().valid("CSE", "ECE", "EE", "ME", "CE", "IT").required(),
 });
+
+module.exports.LoginSchema = Joi.object({
+  email: Joi.string().trim().lowercase().email().required(),
+
+  password: Joi.string().required(),
+});
